@@ -1,0 +1,31 @@
+const express = require('express');
+const app = express();
+
+// Middleware function to log HTTP method, URL, and timestamp
+const requestLogger = (req, res, next) => {
+    const method = req.method; // HTTP method
+    const url = req.url;       // Requested URL
+    const timestamp = new Date().toISOString(); // Current timestamp in ISO format
+
+    console.log(`[${timestamp}] ${method} ${url}`);
+    
+    next(); // Pass control to the next middleware or route handler
+};
+
+// Use the middleware in the app
+app.use(requestLogger);
+
+// Example routes
+app.get('/', (req, res) => {
+    res.send('Home Page');
+});
+
+app.get('/about', (req, res) => {
+    res.send('About Page');
+});
+
+// Start the server
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+});
